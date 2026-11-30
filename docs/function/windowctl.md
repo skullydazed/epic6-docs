@@ -43,7 +43,7 @@ Unless listed under setters below, fields are read-only through this interface. 
 | `priority`, `visible`, `screen` | Visit priority, visibility boolean, and screen reference (`-1` if hidden) |
 | `top`, `bottom`, `columns`, `display_size`, `cursor` | Display geometry and output cursor position |
 | `fixed`, `skip`, `swappable` | Window resizing, navigation, and swapping flags |
-| `scrolladj` | Currently returns the `swappable` flag, rather than the scroll-adjustment setting |
+| `scrolladj` | Scroll-adjustment setting |
 | `change_line`, `scroll_lines`, `old_size`, `update`, `deceased` | Overwrite-line setting, scroll increment, previous display size, and internal update/deletion state |
 | `notify`, `notify_name`, `notified`, `beep_always` | Hidden-output notification flag/name/state and beep behavior |
 | `notify_level`, `window_level`, `lastlog_level` | Level-mask strings |

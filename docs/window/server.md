@@ -28,7 +28,7 @@ Omitted positional fields require their separating colons. Named fields avoid co
 
 The window operation consumes one whitespace-delimited argument. Server configuration also supports JSON internally, but JSON containing spaces cannot be passed as a single argument through this operation's plain word parser.
 
-EPIC first looks for a matching existing server and uses it without updating its configuration from the supplied description. Only when lookup finds no match does this handler insert a server description. Thus specifying a nickname or another field here does not necessarily modify an existing server or an already established session.
+EPIC first looks for a matching existing server and uses it without updating its configuration from the supplied description. Only when lookup finds no match does this handler insert a server description. If the description cannot be inserted, the window remains associated with its current server. Thus specifying a nickname or another field here does not necessarily modify an existing server or an already established session.
 
 ## Connection and level effects
 

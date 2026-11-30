@@ -17,7 +17,7 @@ Member discovery walks global assign structures only. However, leaf values are f
 
 The JSON keyword form is selected only when input starts with `{`. `root` supplies the variable name. `compact: true` produces compact output; `false` produces formatted output. Unlike the normal form's compact default, omitting `compact` in the keyword form sets it to false. Malformed keyword JSON prints a parsing diagnostic and returns empty when no root is obtained. These diagnostics do not update [json_error](json_error.md).
 
-The generator escapes quotation marks, backslashes, and control characters in string values and member names. The function does not change the source structure. Ordinary leaf lookup can still perform normal lookup behavior, including lazy-loading a stub.
+The generator escapes quotation marks, backslashes, and control characters in string values and member names. Leaf values must be valid UTF-8; an invalid value makes generation fail and records `$<variable> is not valid UTF-8` for [json_error](json_error.md). The function does not change the source structure. Ordinary leaf lookup can still perform normal lookup behavior, including lazy-loading a stub.
 
 ## Practical
 
@@ -25,7 +25,7 @@ Use this to serialize string-valued script state. Exploding the output with [jso
 
 ## Returns
 
-The generated JSON object string, or the empty string when the root has no global assign descendants or generation fails. `json_error()` does not describe this function's failures.
+The generated JSON object string, or the empty string when the root has no global assign descendants or generation fails. Invalid UTF-8 values set an error that can be read with `json_error()`.
 
 ## Examples
 

@@ -6,17 +6,17 @@
 
 ## Technical
 
-Returns the stored parse-error string from [json_explode](json_explode.md). It accepts no arguments; supplied text is ignored. Reading the error does not clear it.
+Returns the stored JSON error string. It accepts no arguments; supplied text is ignored. Reading the error does not clear it.
 
-When `json_explode` reaches the parser and parsing fails, it replaces the error with `JSON parse error at position N`. `N` is the parser's zero-based byte offset within the JSON text passed after the variable name, not a character index or an offset within the whole function call. It marks the parser's failure position, rather than necessarily identifying the original cause.
+When `json_explode` reaches the parser and parsing fails, it replaces the error with `JSON parse error at position N`. `N` is the parser's zero-based byte offset within the JSON text passed after the variable name, not a character index or an offset within the whole function call. It marks the parser's failure position, rather than necessarily identifying the original cause. `json_implode` also sets the error when a variable contains invalid UTF-8, with a message such as `$FOO is not valid UTF-8`.
 
-A successful parse clears the stored error. Before any failed parse, the result is empty. A `json_explode` call missing its required variable name returns early without clearing or replacing a previous error. Other JSON parsing operations, including JSON keyword-argument parsing, and [json_implode](json_implode.md) do not update this stored error.
+A successful `json_explode` parse clears the stored error. Before any error is recorded, the result is empty. A `json_explode` call missing its required variable name returns early without clearing or replacing a previous error. Other JSON parsing operations, including JSON keyword-argument parsing, do not update this stored error.
 
 The state is shared across calls, rather than stored separately for each alias or variable. Save it promptly if subsequent calls might replace it. The returned string is a copy; the original JSON input is not retained in the error message.
 
 ## Returns
 
-An error string, or the empty string when no parse error is stored. This is not a general validation result: it reports only the error state maintained by `json_explode`, and a successful parse clears it even if you have other reasons to reject the data.
+An error string, or the empty string when no parse error is stored. This is not a general validation result: it reports only errors maintained by `json_explode` and invalid UTF-8 errors from `json_implode`.
 
 ## Examples
 

@@ -6,9 +6,9 @@
 
 ## Description
 
-Joins the first word of each named variable with the separator. The arguments are variable names, not their expanded values. More than two variables can be supplied.
+Joins corresponding words from each named variable with the separator. The arguments are variable names, not their expanded values. More than two variables can be supplied. It continues until all variables have no words left; shorter or empty variables contribute empty positions.
 
-The current implementation forms only one joined group: it does not continue through subsequent words in the lists. An empty or undefined variable supplies an empty placeholder, and a separator is still inserted between every pair of variable positions. One variable returns its first word; a separator without variable names returns the empty string. Missing separator input also returns the empty string.
+An empty or undefined variable supplies an empty placeholder, and a separator is still inserted between every pair of variable positions. One variable returns its words; a separator without variable names returns the empty string. Missing separator input also returns the empty string.
 
 The separator, variable names, and words taken from their values use function-argument parsing. Double-quoted word grouping and dequoting depend on [xdebug](../command/xdebug.md) `dword`. With `dword` enabled, the returned group is quoted when it contains a space; with it disabled, the joined text is returned without that grouping protection.
 
@@ -25,13 +25,13 @@ To combine a nickname and userhost into a `nick!user@host` string:
 echo $nuh
 ```
 
-This outputs `one!foo@baz.com`; the remaining list words are not processed. Use iteration when you need one joined result per list position. For matching userhost patterns to corresponding nicknames, see [copattern](copattern.md).
+This outputs `one!foo@baz.com two!boo@ya.com three!bar@oof.com`. For matching userhost patterns to corresponding nicknames, see [copattern](copattern.md).
 
 ## Returns
 
 The joined first-word group, or the empty string when no nonempty result is formed. There is no separate error sentinel.
 
-For example, with `left` containing `one two` and an undefined `missing` variable, `$joinstr(! left missing)` returns `one!`.
+For example, with `left` containing `one two` and an undefined `missing` variable, `$joinstr(! left missing)` returns `one! two!`.
 
 ## History
 

@@ -49,7 +49,7 @@ Once named fields begin, subsequent fields must also be named. The supported fie
 
 The underlying description parser also accepts JSON objects. For interactive use, a colon-separated description without spaces is the simplest form: the ordinary connection command reads only its first whitespace-delimited argument, and a separate port argument is ignored. The `-add` and `-update` description arguments support double-quoted words.
 
-A server refnum is the number shown by `/server`, beginning at zero. Deleted numbers can be reused. A description's host field can also match a hostname, the server's reported name, group, advertised network name, or alternate name, using wildcard matching. If supplied, a nonzero port and password further restrict the match. Open servers are searched before closed servers; within each set, the lowest matching refnum wins. Use the refnum when you need a particular entry.
+A server refnum is the number shown by `/server`, beginning at zero. Deleted numbers can be reused. A hostname with no IPv4 result can still resolve through IPv6 where supported. A description's host field can also match a hostname, the server's reported name, group, advertised network name, or alternate name, using wildcard matching. If supplied, a nonzero port and password further restrict the match. Open servers are searched before closed servers; within each set, the lowest matching refnum wins. Use the refnum when you need a particular entry.
 
 ## Servers and windows
 
@@ -66,19 +66,19 @@ The old server normally closes after it has no windows, with the quit message `C
 | `/server` | Lists refnums, hosts, ports, groups, connection types and states, virtual hosts, and known nicknames. |
 | `/server -help` | Prints usage. |
 | `/server -add <description>` | Creates an entry, or merges supplied fields into a matching entry, without moving windows or initiating a connection by itself. |
-| `/server -update <refnum> <description>` | Merges supplied fields into an existing entry identified by numeric refnum. Refuses an open server. |
-| `/server -delete <reference>` | Removes an existing, closed entry. Refuses to delete the last remaining entry. |
+| `/server -update <refnum> <description>` | Merges supplied fields into an existing entry identified by numeric refnum. Refuses an open server and reports an error for an invalid refnum. |
+| `/server -delete <reference>` | Removes an existing, closed entry with no attached windows. Refuses to delete the last remaining entry. |
 | `/server <reference>` | Selects an existing entry or creates one when no match exists, then moves windows and schedules a connection as needed. |
 
 Option names are case-insensitive and accept nonempty abbreviations such as `-a` and `-d`. Only the expected arguments are used; additional arguments are ignored. The built-in does not implement `+`/`-` server cycling, signed connection/disconnection forms, or a `-safe` option. Use [disconnect](disconnect.md) to close a connection.
 
-An ordinary description that matches an existing entry selects it without merging changed fields. Use `-update` to change its configuration. Unlike `-update`, `-add` does not reject an open matching entry; changing its stored description does not redo the existing connection. Prefer updating a disconnected entry. The `-update` confirmation does not validate that the refnum exists, so check the list afterward when changing entries.
+An ordinary description that matches an existing entry selects it without merging changed fields. Use `-update` to change its configuration. Unlike `-update`, `-add` does not reject an open matching entry; changing its stored description does not redo the existing connection. Prefer updating a disconnected entry. A failed `-update` reports an error rather than confirming success.
 
 ## TLS and restrictions
 
 `TYPE=IRC-SSL` enables TLS. During connection setup, EPIC changes port 6667 to 6697 for that type; conversely, `TYPE=IRC` on port 6697 is changed to `IRC-SSL`. Specify the intended type and port explicitly for other TLS ports. TLS certificate validation and hooks can reject the connection. EPIC's build requires an OpenSSL-compatible TLS library; `configure --with-ssl=PATH` can select its installation.
 
-Adding or selecting an entry does not prove its hostname, port, password, nickname, or certificate is valid. Network failures, certificate policy, and server registration rules determine whether it becomes connected. Missing option arguments and prohibited updates or deletions print diagnostics. This command has no script return value.
+Adding or selecting an entry does not prove its hostname, port, password, nickname, or certificate is valid. Network failures, certificate policy, and server registration rules determine whether it becomes connected. Missing option arguments and prohibited updates or deletions print diagnostics. A server with an attached window cannot be deleted. This command has no script return value.
 
 ## Examples
 
@@ -93,7 +93,7 @@ Adding or selecting an entry does not prove its hostname, port, password, nickna
 /server [2001:db8::1]:PORT=6697:TYPE=IRC-SSL
 ```
 
-The numeric examples require those entries to exist; updating and deleting require them to be closed. The example addresses are placeholders.
+The numeric examples require those entries to exist; updating and deleting require them to be closed, and deleting also requires that no window is attached. The example addresses are placeholders.
 
 ## Source
 

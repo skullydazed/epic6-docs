@@ -23,7 +23,7 @@ Supply a resolvable hostname or numeric IP address that your machine can bind lo
 
 An explicit usable per-server `vhost` takes precedence over these defaults. Otherwise a new server connection tries the default for its address family. Existing connections are unaffected: reconnect before expecting a new local address to be used. The name other users see remains subject to the server's reverse lookup, cloaking, and other policies.
 
-`/hostname -` clears both stored names. **Current reset limitation:** it does not clear default flags on cached addresses. A previously selected cached default can consequently still be used for a later connection even though the display shows `<default>`. Do not rely on this command to restore operating-system address selection after setting a default; restarting without a configured default avoids that retained cache state.
+`/hostname -` clears both stored names and the cached default flags, restoring operating-system address selection for later connections.
 
 ## Examples
 

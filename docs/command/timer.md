@@ -36,7 +36,7 @@ Flags precede the delay. Names are case-insensitive and accept prefixes; `-ref` 
 | `-snap` | Align the initial deadline using a whole-second interval calculation; see timing below. |
 | `-delete name` | Delete a pending timer and stop processing this invocation. |
 | `-delete all` | Delete all command timers, retaining internal callback timers. |
-| `-delete_for_window refnum` | Delete command timers explicitly bound to that numeric window refnum. |
+| `-delete_for_window refnum` | Delete command timers explicitly bound to that user-visible numeric window refnum. |
 
 Repeat counts use base-detecting integer conversion rather than strict validation. Use ordinary positive integers, `-1`, or `*`; other negative values do not provide a useful finite count. Indefinite timers with an explicitly supplied interval below 0.01 seconds are rejected.
 

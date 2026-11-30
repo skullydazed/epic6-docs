@@ -1,6 +1,10 @@
-# highlight
+# Removed highlight script
 
-## Synopsis
+## Status in EPIC6
+
+The `highlight` script was removed. Its aliases and event handlers are not available in current EPIC6, and the historical examples below do not describe an installable feature.
+
+## Former interface
 
 ```text
 /load highlight

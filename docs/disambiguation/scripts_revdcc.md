@@ -4,7 +4,7 @@
 
 The `revdcc` script formerly allowed a sender behind a firewall to send a file to a recipient who could accept an incoming connection. It reversed the usual DCC connection direction: the recipient listened and the sender connected. Both ends needed the script, and it did not solve the case where neither end could accept incoming connections.
 
-That file-transfer functionality is unavailable in EPIC6. The retained script depends on the removed `dcc raw` and `dcc close` commands and the retired `dcc_raw` and `dcc_lost` events. Its `$connect()` and `$listen()` calls now return empty strings without opening sockets. Loading the script does not restore a listener, outgoing transfer connection, or file-transfer protocol.
+That file-transfer functionality is unavailable in EPIC6, and the `revdcc` script file has been removed from the repository. The former script depended on the removed `dcc raw` and `dcc close` commands and the retired `dcc_raw` and `dcc_lost` events. Its `$connect()` and `$listen()` calls returned empty strings without opening sockets. The former script cannot be loaded to restore a listener, outgoing transfer connection, or file-transfer protocol.
 
 ## Former interface
 
@@ -20,9 +20,9 @@ These aliases remain in the source. `revsend` attempts a userhost lookup, checks
 
 The historical data path used external `uuencode` on the sender, sent encoded lines over a raw DCC socket, and wrote an intermediate `.uu` file on the receiver before invoking `uudecode`. Installing those programs cannot repair the missing client socket transport. There is no current successful transfer example or replacement setting in this script.
 
-## Retained behavior and limitations
+## Former behavior and limitations
 
-Loading defines global aliases and CTCP hooks and prints a version/help banner. It does not automatically transfer a file. The helper `ento` also expects `encode` from [builtins](../scripts/builtins.md), which the script does not load itself.
+When it was available, loading defined global aliases and CTCP hooks and printed a version/help banner. It did not automatically transfer a file. The helper `ento` also expected `encode` from [builtins](../scripts/builtins.md), which the script did not load itself.
 
 The reply hooks have an additional compatibility problem: they match an old layout such as `nickname REVDCC GET ...`, while current [ctcp_reply](../on/ctcp_reply.md) supplies nickname, destination, command, and arguments. Their positional assumptions do not match ordinary current replies.
 
@@ -34,7 +34,7 @@ This script was written by archon and first appeared in EPIC3.001. Its source is
 
 ## Source references
 
-- `script/revdcc`: retained aliases, CTCP exchange, raw DCC operations, and uuencoding/decoding commands.
+- `script/revdcc`: historical aliases, CTCP exchange, raw DCC operations, and uuencoding/decoding commands.
 - `source/functions.c`: `function_connect` and `function_listen` return empty; the former DCC socket code is disabled.
 - `source/commands.c`: no built-in `dcc` command is registered.
 - `source/hook.c`: current event table omits `dcc_raw` and `dcc_lost`.
