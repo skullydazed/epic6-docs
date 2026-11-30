@@ -18,7 +18,7 @@ This built-in action always inserts, regardless of [insert_mode](../set/insert_m
 
 The handler does not enlarge the input buffer. If the combined text exceeds its current byte capacity, insertion can truncate the saved text or the original text after the cursor, potentially splitting a multibyte UTF-8 character. The saved cut buffer itself remains unchanged.
 
-Cursor advancement counts the cut text's display columns but moves by logical characters. With ordinary single-column text it ends just after the insertion. Wide characters can make it move too far into the following text, so cursor placement is not reliable for all Unicode text.
+Cursor advancement follows the inserted text's logical characters, placing the cursor after the insertion even when it contains wide characters.
 
 ## Example
 

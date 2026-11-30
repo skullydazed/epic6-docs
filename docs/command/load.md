@@ -21,7 +21,7 @@ Files are loaded synchronously. Script commands can change client state, define 
 
 The default loader is `-std`, the legacy line-oriented loader. It handles line boundaries and brace grouping, inserts command separators as needed, skips lines beginning with `#` after whitespace, supports trailing-backslash continuation, and processes C-style comments according to `comment_hack`. Its special line and brace rules differ from ordinary script-block parsing.
 
-The `-pf` loader expects preformatted script code: commands must have explicit semicolon separators, and line breaks do not terminate commands. It removes leading whitespace and whole-line `#` comments, joins the remaining text, and executes it as a command block in a new local scope. Choose the loader expected by the script rather than assuming the formats are interchangeable.
+The `-pf` loader expects preformatted script code: commands must have explicit semicolon separators, and line breaks do not terminate commands. It removes leading whitespace and whole-line `#` comments, joins the remaining text, and executes it as a command block in a new local scope. It processes the file's final character even when there is no trailing newline. Choose the loader expected by the script rather than assuming the formats are interchangeable.
 
 | Option | Effect |
 | --- | --- |

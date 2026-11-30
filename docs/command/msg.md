@@ -50,7 +50,7 @@ These substitutions do not expand individual entries in a comma-separated list o
 
 When display is enabled, outgoing private messages pass through `send_msg`, channel messages through `send_public`, and ordinary local echoes show the target and original text. Suppressing these hooks suppresses the echo, not transmission. Nested sends suppress outgoing hooks and display to reduce recursion; deeper recursive sends can be refused. See [on](on.md).
 
-Text is recoded for each IRC destination using [encoding](encoding.md) rules. Long messages are split into chunks of approximately 440 encoded bytes, preferring whitespace within the preceding 24 bytes. This is byte-based splitting, not a guarantee of preserving multibyte characters. The server sending layer can further truncate a chunk to its IRC line limit, particularly with long destinations. Do not rely on lossless transmission of arbitrary long text.
+Text is recoded for each IRC destination using [encoding](encoding.md) rules. Long messages are split into chunks of approximately 440 encoded bytes, preferring whitespace within the preceding 24 bytes. When a chunk boundary falls within a UTF-8 character, EPIC moves it back to the character's start. The server sending layer can still truncate a chunk to its IRC line limit, particularly with long destinations. Do not rely on lossless transmission of arbitrary long text.
 
 An empty body is permitted for process input, but sends nothing to other destinations. A missing target prints usage. The handler records the supplied message body; the IRC sending branch also updates the selected server's last-sent destination after attempting a nonempty send, including channel destinations and failed delivery attempts.
 

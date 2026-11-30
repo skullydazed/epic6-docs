@@ -4,6 +4,18 @@ This page covers EPIC6 development news and historical EPIC4/EPIC5 announcements
 
 ## EPIC6
 
+### 2026-11-27: Unicode display and JSON fixes (3122–3125)
+
+Channel columns in `/list`, `/names`, `/who`, `/window list`, and the status bar now account for display width rather than UTF-8 byte length. Pasting wide characters from the cut buffer no longer leaves the cursor misplaced. `$windowctl(get <refnum> scrolladj)` now returns the correct setting. JSON helpers handle non-ASCII object keys and invalid UTF-8 values as described in [UPDATES](../UPDATES.md). The former `autoget` and `revdcc` script files were deleted; their retired interfaces remain documented in [disambiguation](../disambiguation/scripts_autoget.md) and [disambiguation](../disambiguation/scripts_revdcc.md). The final upstream commit adds only JSON regression tests.
+
+### 2026-11-25–26: Expando and server fixes; highlight script removed (3118–3121)
+
+An invalid argument-range expando no longer prevents later text from expanding, and `$::NAME` can look up an environment variable after stripping leading colons. Empty `/ping` requests print usage; `/kick *` requires a current channel; long message chunks preserve UTF-8 character boundaries; and `/load` processes a file's final character without requiring a newline. Metric-time `on idle` values account for elapsed days, and creating a new logfile no longer requires path normalization. `/server -update` reports a missing refnum, while `/server -delete` refuses to remove a server with attached windows. The `/load highlight` script was removed; its former interface is in [disambiguation](../disambiguation/scripts_highlight.md).
+
+### 2026-11-21: Server tokens and scripting fixes (3112–3117)
+
+`$serverctl(set <refnum> 005 -<token>)` removes a cached ISUPPORT token; setting a token without the minus stores a single-space value. Alias argument lists now have a 31-parameter limit, `$joinstr()` joins corresponding words across lists, and window-domain timers use user-visible window refnums. `/log name -` resets the name to the logfile's numeric refnum, and `/log remove` now removes window targets. The `on kick` hook runs even when EPIC tracks your membership but has no associated window; EPIC does not automatically rejoin. NAMES replies now process all advertised status prefixes, `$json_explode()` assigns `1` for JSON `true`, and `/hostname -` clears cached defaults. See [UPDATES](../UPDATES.md) for more details.
+
 ### 2026-11-14: Intentional behaviors and limitations (3110)
 
 Upstream recorded existing behaviors that are intentional rather than defects: permissive certificate defaults, the local helper connection race in `window create`, signal handlers that can act while the client is jammed, file permissions and build hardening that depend on the user or package maintainer, risks from extreme inputs, and acceptance of numerics that are not exactly three digits. See [UPDATES](../UPDATES.md) for user guidance and references.

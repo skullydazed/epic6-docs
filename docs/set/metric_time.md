@@ -20,7 +20,7 @@ Changing this setting refreshes the clock immediately. Subsequent automatic refr
 
 On a refresh that observes a different integer milliday from the previous metric refresh, EPIC runs [on timer](../on/timer.md) with a three-digit milliday such as `005` or `500`. It then runs [on idle](../on/idle.md) in the primary server context.
 
-The metric `on idle` argument has a limitation: the implementation subtracts the current integer milliday from the integer milliday of the last input timestamp. It therefore normally produces a negative value as inactivity increases, and wraps incorrectly across UTC midnight. Do not interpret it as a reliable positive elapsed-idle duration. This differs from the standard clock's elapsed whole-minute argument.
+The metric `on idle` argument is an elapsed milliday-based value that accounts for both the UTC day and the milliday within that day. It is not ordinary elapsed whole minutes, as in standard clock mode.
 
 Metric time does not change all internal time processing. [timer](../command/timer.md), [pause](../command/pause.md), and [sleep](../command/sleep.md) retain their normal time units; this setting does not convert their intervals to millidays.
 

@@ -35,7 +35,7 @@ Arguments use function-word parsing. String setters consume the remaining raw te
 | `SUBARGS` | Argument text supplied as `$*` when the body runs; set replaces raw text. Get returns empty for C callback timers. |
 | `REPEATS` | Remaining scheduled executions, including the pending occurrence. Positive counts are finite; `-1` repeats indefinitely. |
 | `SERVER` | Server reference for a server timer, otherwise `-1`. Setting changes its domain to server, replacing any window domain. |
-| `WINDOW` | Window reference for a window timer, otherwise `-1`. Setting changes its domain to window, replacing any server domain. |
+| `WINDOW` | User-visible window reference for a window timer, otherwise `-1`. Setting changes its domain to window, replacing any server domain; window references are translated to the internal identifiers used by the timer. |
 | `PACKAGE` | Package label; get returns empty if none, and set replaces raw text. Package-based [`unload`](../command/unload.md) can remove it. |
 
 A timer for which both `SERVER` and `WINDOW` return `-1` is normally a general timer. No setter selects the general domain explicitly. Domain setters do not validate the reference immediately; execution handles missing domains according to the timer's existing cancellation policy.

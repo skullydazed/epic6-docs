@@ -30,13 +30,15 @@ Parentheses and braces without a preceding `$` protect their contents from the c
 
 Here `value` is written without another dollar sign: for example, `$#names` counts words in `$names`. Argument extraction and word counting depend on the applicable word-extraction settings, including `xdebug extractw`; do not assume that quoted text is always treated as one argument. Missing arguments and undefined values normally expand to an empty string. A lone dollar sign at the end of the string expands away.
 
+An invalid argument range, such as `$-x`, expands to an empty string without stopping expansion of later text.
+
 `$@value` counts UTF-8 bytes, whereas `$strlen(value)` counts Unicode code points. Neither is a general measure of terminal display width.
 
 ## Variable lookup
 
 An ordinary name is looked up among visible local variables, global variables, built-in expandos, and built-in settings, in that order. If no value is found, lookup falls back to the process environment, using the original spelling of the requested environment name. EPIC names are case-insensitive; environment names may be case-sensitive.
 
-`$:name` requests local lookup, but the current implementation still falls back to the global/built-in symbol table if no local value is found. `$::name` skips local variables. The environment fallback retains the literal requested spelling, including any leading colons. See [atomic scope](atomic_scope.md) for local-variable visibility. Bracketed portions of variable names can themselves be expanded to construct a name.
+`$:name` requests local lookup, but the current implementation still falls back to the global/built-in symbol table if no local value is found. `$::name` skips local variables. When lookup falls back to the environment, leading colons are removed before the environment variable is read; the environment name's remaining spelling can be case-sensitive. See [atomic scope](atomic_scope.md) for local-variable visibility. Bracketed portions of variable names can themselves be expanded to construct a name.
 
 ## Modifiers
 
