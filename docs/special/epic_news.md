@@ -4,6 +4,12 @@ This page covers EPIC6 development news and historical EPIC4/EPIC5 announcements
 
 ## EPIC6
 
+### 2026-11-26: Scripting fixes and removed scripts (3112–3125)
+
+An invalid `$-` argument-range expando no longer stops expansion of later text. [`$serverctl()`](../function/serverctl.md) now removes a cached ISUPPORT token when its name is prefixed with `-`; setting a token without a value retains it. [`$joinstr()`](../function/joinstr.md) now processes all words in its input lists, and [`$json_explode()`](../function/json_explode.md) correctly assigns JSON `true`.
+
+The bundled `highlight`, `autoget`, and `revdcc` scripts were removed. Unicode display, JSON, timers, and other functionality also received fixes. See [UPDATES](../UPDATES.md) and [removed scripts](removed_in_epic6.md#scripts).
+
 ### 2026-11-14: Intentional behaviors and limitations (3110)
 
 Upstream recorded existing behaviors that are intentional rather than defects: permissive certificate defaults, the local helper connection race in `window create`, signal handlers that can act while the client is jammed, file permissions and build hardening that depend on the user or package maintainer, risks from extreme inputs, and acceptance of numerics that are not exactly three digits. See [UPDATES](../UPDATES.md) for user guidance and references.
