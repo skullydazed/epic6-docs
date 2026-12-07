@@ -35,7 +35,7 @@ Arguments use function-word parsing. String setters consume the remaining raw te
 | `SUBARGS` | Argument text supplied as `$*` when the body runs; set replaces raw text. Get returns empty for C callback timers. |
 | `REPEATS` | Remaining scheduled executions, including the pending occurrence. Positive counts are finite; `-1` repeats indefinitely. |
 | `SERVER` | Server reference for a server timer, otherwise `-1`. Setting changes its domain to server, replacing any window domain. |
-| `WINDOW` | Window reference for a window timer, otherwise `-1`. Setting changes its domain to window, replacing any server domain. |
+| `WINDOW` | User-visible window reference for a window timer, `-1` for other domains, or empty if the bound window no longer exists. Setting changes its domain to window, replacing any server domain; valid window references are translated to the internal identifiers used by the timer. |
 | `PACKAGE` | Package label; get returns empty if none, and set replaces raw text. Package-based [`unload`](../command/unload.md) can remove it. |
 
 A timer for which both `SERVER` and `WINDOW` return `-1` is normally a general timer. No setter selects the general domain explicitly. Domain setters do not validate the reference immediately; execution handles missing domains according to the timer's existing cancellation policy.
@@ -44,9 +44,9 @@ A timer for which both `SERVER` and `WINDOW` return `-1` is normally a general t
 
 ## Restrictions
 
-Setters bypass normal timer creation validation. Microseconds are multiplied by 1000 without range normalization or overflow checks; use values from `0` through `999999`. Use positive repeat counts or `-1`: zero and other negative values do not cancel a timer and can produce unintended repeated execution. A zero or negative repeat interval can keep a repeated timer due and prevent normal progress.
+Setters bypass normal timer creation validation. Microseconds are multiplied by 1000 without range normalization or overflow checks; use values from `0` through `999999`. Use positive repeat counts or `-1` for indefinite repetition. A zero or negative repeat interval can keep a repeated timer due and prevent normal progress.
 
-Changing `TIMEOUT` does not reinsert or sort the timer in the pending queue. The scheduler examines the queue's first timer, so this can delay other due timers or leave the changed timer behind a later deadline. Prefer the timer command's update facilities for rescheduling.
+Changing `TIMEOUT` reinserts the timer into the pending queue according to its new deadline.
 
 The currently executing timer has already been removed from the pending queue. A repeating timer's next occurrence is cloned and scheduled before its body runs; lookup or mutation using the same name therefore addresses that pending occurrence, not the body currently executing. Deleting it prevents subsequent executions but does not stop the current body.
 

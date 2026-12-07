@@ -42,7 +42,7 @@ This does not automatically clear away status when input resumes, and it can run
 
 ## Metric-time limitation
 
-With [metric_time](../set/metric_time.md) enabled, a different clock branch emits a milliday-based value rather than elapsed minutes. The current calculation subtracts the current milliday value from the idle timestamp's milliday value, reversing the usual elapsed-time direction. Do not use the five-minute example or interpret `$0` as ordinary idle minutes in that mode.
+With [metric_time](../set/metric_time.md) enabled, a different clock branch emits an elapsed milliday-based value rather than minutes. The calculation includes both the day and milliday parts of the timestamp, so it accounts for idle time across UTC midnight. Do not use the five-minute example or interpret `$0` as ordinary idle minutes in that mode.
 
 ## Source references
 

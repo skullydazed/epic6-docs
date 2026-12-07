@@ -796,7 +796,6 @@ Historical entries are collected in [removed in EPIC6](removed_in_epic6.md) and 
 | [global](../scripts/global.md) | Default startup setup used when no readable personal startup file is selected. |
 | [grep](../scripts/grep.md) | An example of how to grep a file with [open](../function/open.md). |
 | [guh](../scripts/guh.md) | A few aliases for userhost, ison, and channels. |
-| [highlight](../scripts/highlight.md) | Imlement something like the old "highlight ignores". |
 | [history](../scripts/history.md) | Script-provided command history and navigation. |
 | [hold_mode](../scripts/hold_mode.md) | Fully enable ircII-like hold mode behavior. |
 | [ison](../scripts/ison.md) | Low-level interface to the ison queue. |

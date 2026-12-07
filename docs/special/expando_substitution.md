@@ -38,7 +38,7 @@ An invalid argument range such as `$-x` expands to nothing without preventing la
 
 An ordinary name is looked up among visible local variables, global variables, built-in expandos, and built-in settings, in that order. If no value is found, lookup falls back to the process environment, using the original spelling of the requested environment name. EPIC names are case-insensitive; environment names may be case-sensitive.
 
-`$:name` requests local lookup, but the current implementation still falls back to the global/built-in symbol table if no local value is found. `$::name` skips local variables. The environment fallback retains the literal requested spelling, including any leading colons. See [atomic scope](atomic_scope.md) for local-variable visibility. Bracketed portions of variable names can themselves be expanded to construct a name.
+`$:name` restricts lookup to local variables. `$::name` skips local variables and, if no global or built-in value exists, looks up the environment name without the leading colons. See [atomic scope](atomic_scope.md) for local-variable visibility. Bracketed portions of variable names can themselves be expanded to construct a name.
 
 ## Modifiers
 

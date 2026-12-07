@@ -25,7 +25,7 @@ When the entire target token is `*`, it selects the current window's channel; wi
 
 Outgoing IRC notices to both nicknames and channels use the `send_notice` hook and ordinarily echo `-target-> text` at notice output level. Suppressing that hook suppresses the local echo, not transmission. Nested sends can suppress hooks and display or be refused to limit recursion. See [on](on.md).
 
-Destination [encoding](encoding.md) applies. Long IRC text is split into chunks of approximately 440 encoded bytes; further truncation can occur at the server line limit. Splitting does not guarantee preservation of multibyte characters. Empty text sends nothing except to subprocess input, where it sends a blank line. A missing target prints usage. IRC destinations require a usable connection; local destinations have their own requirements. The built-in is always registered and has no separate options.
+Destination [encoding](encoding.md) applies. Long IRC text is split into chunks of approximately 440 encoded bytes, with chunk boundaries moved back to avoid splitting a UTF-8 character. Further truncation can occur at the server line limit. Empty text sends nothing except to subprocess input, where it sends a blank line. A missing target prints usage. IRC destinations require a usable connection; local destinations have their own requirements. The built-in is always registered and has no separate options.
 
 ## Incoming notices
 

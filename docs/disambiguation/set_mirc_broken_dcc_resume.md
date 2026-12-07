@@ -16,11 +16,11 @@ Without script-provided handling of unknown settings, an obsolete assignment suc
 
 ## Script references
 
-The bundled `autoget` script still contains a check of this setting and an assignment that attempts to turn it on. These are obsolete references to the removed transfer support; they do not provide a replacement setting or resume implementation.
+The removed `autoget` script contained a check of this setting and an assignment that attempted to turn it on. These obsolete references did not provide a replacement setting or resume implementation.
 
 ## Source references
 
 - `source/vars.c`: current setting registration omits this name and handles unknown-variable errors.
 - `source/commands.c` and `source/ctcp.c`: no built-in DCC transfer command or resume negotiation handler.
-- [`script/autoget`](scripts_autoget.md): remaining references to the former setting.
+- Historical [`script/autoget`](scripts_autoget.md): references to the former setting.
 - [KNOWNBUGS](../KNOWNBUGS.md): records retirement of `/dcc`, `$dccctl()`, and related functionality.

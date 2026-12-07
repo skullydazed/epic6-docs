@@ -1,5 +1,9 @@
 # highlight
 
+## Status in EPIC6
+
+The bundled `highlight` script has been removed. The interface and behavior described below are historical and are not available by loading the current EPIC6 distribution.
+
 ## Synopsis
 
 ```text

@@ -23,7 +23,7 @@ Both channel and nickname are required; omitting either prints usage. There are 
 
 If no reason is supplied, EPIC still sends an empty trailing reason parameter. It does not substitute your nickname or a default comment locally; the server determines how that is handled.
 
-Use `*` only when the current window has a channel. Unlike some other channel commands, this handler has no explicit check for a missing current channel before formatting the request.
+Use `*` only when the current window has a channel. Otherwise, EPIC prints `KICK * is valid only when you are on a channel` and sends no request.
 
 Sending requires a usable server connection. The sending layer normally reports a closed connection, subject to the `disconnect` hook; when no server record exists, no request is sent. Long outgoing lines are subject to the sending layer's IRC line-length truncation.
 

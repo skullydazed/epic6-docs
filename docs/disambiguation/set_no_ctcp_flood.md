@@ -20,11 +20,11 @@ The retained algorithm uses one shared timestamp, not a separate timestamp per n
 
 These details do not establish that every CTCP reply is currently throttled: the missing registration leaves the condition without a supported setting.
 
-The bundled `autoget` script also contains obsolete advice to turn this setting off. That reference does not restore the setting or the removed DCC transfer implementation.
+The removed `autoget` script also contained obsolete advice to turn this setting off. That reference did not restore the setting or the removed DCC transfer implementation.
 
 ## Source references
 
 - `source/vars.c`: current registration omits the name; `get_int_var` accesses variables by numeric index rather than looking up a setting name.
 - `include/vars.h`: retains the old variable identifier.
 - `source/ctcp.c`: `send_ctcp` retains the global timestamp and outbound-reply throttle branch.
-- [`script/autoget`](scripts_autoget.md): obsolete setting check and advice.
+- Historical [`script/autoget`](scripts_autoget.md): obsolete setting check and advice.

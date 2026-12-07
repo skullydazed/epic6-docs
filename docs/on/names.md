@@ -19,7 +19,7 @@ Use standard [on](../command/on.md) matching and noise controls. The pattern mat
 | `$0` | Channel name. |
 | `$1-` | Nickname-list text supplied by this reply, including any status prefixes. |
 
-The channel's public/private/secret marker is not included in these hook arguments. Missing marker or channel parameters are malformed; absent nickname-list text is treated as empty. The event is not an end-of-list or full-cache-completion notification. See numeric `366` for end-of-names and [on channel_sync](channel_sync.md) for completion of initial synchronization.
+The channel's public/private/secret marker is not included in these hook arguments. Nickname-list text can contain several advertised status prefixes before a nickname, such as `@` and `+`; EPIC processes the full prefix sequence. Missing marker or channel parameters are malformed; absent nickname-list text is treated as empty. The event is not an end-of-list or full-cache-completion notification. See numeric `366` for end-of-names and [on channel_sync](channel_sync.md) for completion of initial synchronization.
 
 ## Ordering and suppression
 
