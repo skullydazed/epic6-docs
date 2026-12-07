@@ -22,7 +22,7 @@ There are no options and no return value. The command produces no output of its 
 
 [`break`](break.md) exits the do/while loop without evaluating its trailing condition. [`return`](return.md), when valid in the surrounding alias, also stops the loop and propagates to that call.
 
-In the current implementation, [`continue`](continue.md) immediately starts the next body iteration and skips the trailing condition test. This differs from reaching the end of the body normally. If every iteration continues, the condition cannot end the loop.
+[`continue`](continue.md) skips the rest of the body and evaluates the trailing condition before another iteration.
 
 The non-loop forms do not install their own break or continue handler. Such commands can still affect an enclosing active loop.
 

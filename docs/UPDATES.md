@@ -4,7 +4,7 @@
 
 An invalid argument-range expando no longer stops expansion of the rest of the text. For example, `/eval echo a $-x b c` now outputs `a b c`. See [expando substitution](special/expando_substitution.md).
 
-The bundled `highlight`, `autoget`, and `revdcc` scripts have been removed. See [removed scripts](special/removed_in_epic6.md). Other fixes include Unicode display alignment, JSON handling, and input cursor positioning; see the [EPIC news archive](special/epic_news.md).
+The bundled `highlight`, `autoget`, and `revdcc` scripts have been removed. See [removed scripts](special/removed_in_epic6.md). In a [`do ... while` loop](command/do.md), `continue` now evaluates the trailing condition before the next iteration. Other fixes include Unicode display alignment, JSON handling, and input cursor positioning; see the [EPIC news archive](special/epic_news.md).
 
 ## News 11/21/2026 [3112–3117] -- Removing a cached server token
 

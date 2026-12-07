@@ -27,12 +27,12 @@ Arguments use function-word parsing. A setter's value is the remaining raw text,
 | --- | --- |
 | `PMATCH <type> <pattern>` | Return matching uppercase names of current components. Type must be an exact type name or `*` for all symbols, including empty placeholders. Uses wildcard matching; no matches or invalid type returns empty. |
 | `CREATE <symbol>` | Create an empty placeholder, returning `1`; return `0` if it already exists. |
-| `DELETE <symbol> [<type>]` | Clear the named component, or all current components if type is omitted; return `1` for an existing symbol and `0` if absent or protected. Unknown type changes nothing but still returns `1` for an existing symbol. |
+| `DELETE <symbol> [<type>]` | Clear the named component, or all deletable components if type is omitted; return `1` for an existing symbol and `0` if absent or an explicitly requested component is protected. Unknown type changes nothing but still returns `1` for an existing symbol. |
 | `CHECK <symbol>` | Remove an empty placeholder when possible; return `1` if the symbol existed, regardless of whether removed, or `0` if absent. |
 | `GET <symbol> LEVELS` | Return the number of current and saved symbol records, normally `1`. |
 | `GET <symbol> <level>` | Return the component types present in that record. |
 
-Deletion can remove built-in commands, functions, and expandos, and this interface cannot restore their C implementations. Built-in `/set` names are protected against deletion. Deleting all components may clear other components before encountering that protection and returning `0`. Saved records keep a symbol alive; metadata or stub flags alone do not prevent garbage collection by `CHECK`.
+Deletion can remove built-in commands, functions, and expandos, and this interface cannot restore their C implementations. Built-in `/set` names are protected against deletion. When the type is omitted, deleting a symbol skips its protected setting component but can still remove other components with the same name. Saved records keep a symbol alive; metadata or stub flags alone do not prevent garbage collection by `CHECK`.
 
 For `DELETE`, the optional type is compared against the entire remaining string: do not add extra words or quotation marks around it.
 
