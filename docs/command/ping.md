@@ -19,9 +19,9 @@ Not every client responds, and server policy or recipient configuration can bloc
 
 ## Arguments and context
 
-Supply exactly one target token. `*` selects the current window's channel, becoming a sink when no channel exists. Comma-separated destinations follow the CTCP sending layer's handling. There are no options or default recipient.
+Supply exactly one target token. With no target, EPIC prints `/PING <target|*>` usage. `*` selects the current window's channel, becoming a sink when no channel exists. Comma-separated destinations follow the CTCP sending layer's handling. There are no options or default recipient.
 
-The implementation appends `PING` and the timestamp to the entire supplied argument string before passing it to the CTCP parser. Additional words are not ignored: they can change the parsed CTCP command and payload. A missing target does not print ping usage; the parser instead treats the inserted word `PING` as a destination. Do not omit the target. The intermediate string has room for only 62 bytes before its terminator, so long target lists can truncate or remove the intended command or timestamp. Prefer short explicit targets.
+The implementation appends `PING` and the timestamp to the entire supplied argument string before passing it to the CTCP parser. Additional words are not ignored: they can change the parsed CTCP command and payload. The intermediate string has room for only 62 bytes before its terminator, so long target lists can truncate or remove the intended command or timestamp. Prefer short explicit targets.
 
 During incoming IRC private-message processing, including message/public and CTCP-request hooks, the CTCP layer switches to `NOTICE` reply mode. The command is therefore unsuitable for starting a new timing request there. During incoming notice processing it refuses sending with `You may not use the CTCP command from a NOTICE!`. See [on](on.md).
 

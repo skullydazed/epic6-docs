@@ -61,7 +61,7 @@ Description lookup prefers an open matching entry, then a closed entry, with asc
 | `isonlen` | Both | ISON request length budget in bytes, not number of nicknames; this setter does not enforce a minimum |
 | `maxison`, `maxuserhost` | Both | Limits concurrent dispatched requests; zero removes the limit, rather than rejecting queued commands |
 | `itsname`, `cookie`, `unique_id`, `userhost`, `version` | Both | Locally stored protocol server name, reconnection cookie, identifier, userhost, and version; setters do not send corresponding requests |
-| `005 <token>` | Both | Cached ISUPPORT token value; empty setter value stores an empty value, retaining the token |
+| `005 <token>` | Both | Cached ISUPPORT token value; an empty setter value retains the token with a single-space placeholder |
 | `005s [pattern]` | Get | Cached ISUPPORT token names, optionally wildcard-filtered |
 | `connected` | Get | Whether an IRC protocol session is registered |
 | `open` | Get | Whether a server socket is open; distinct from registered |
@@ -75,6 +75,8 @@ Description lookup prefers an open matching entry, then a closed entry, with asc
 | `cap_hold` | Set | Holds CAP negotiation while nonzero; clearing permits the CAP handler to continue to CAP END |
 
 Setting `005 CASEMAPPING` also changes local nickname/channel comparison behavior, and setting any `005` token requests status refreshes.
+
+To remove a cached token, prefix its name with `-`, for example `$serverctl(set 1 005 -CHANTYPES)`. Setting a token with no value retains it as a valueless token rather than removing it.
 
 State names are `CREATED`, `RECONNECT`, `POLICY`, `DNS`, `CONNECTING`, `SSL_CONNECTING`, `REGISTERING`, `SYNCING`, `ACTIVE`, `EOF`, `ERROR`, `CLOSING`, `CLOSED`, and `DELETED`.
 
@@ -101,7 +103,7 @@ The following getters require TLS to be enabled for the server; otherwise they r
 
 Getters return the selected string, integer, or list. Empty can mean unavailable data, invalid refnum/property, or a legitimate empty value.
 
-Most setters return `1`. Setters for `ssl`, `tls`, `unique_id`, `userhost`, `version`, `vhost`, `altname`, `altnames`, `realname`, and `default_realname` return empty even after changing state. `set ... 005` returns `1` for a nonempty value and `0` when storing an empty value. `umode` returns empty while open. An unknown `ssl_...` setter can return `1` without changing anything when TLS is enabled. A setter result does not confirm server acceptance of a request.
+Most setters return `1`. Setters for `ssl`, `tls`, `unique_id`, `userhost`, `version`, `vhost`, `altname`, `altnames`, `realname`, and `default_realname` return empty even after changing state. `set ... 005` returns `1` for a nonempty value and `0` when no value is supplied, including a typical removal. `umode` returns empty while open. An unknown `ssl_...` setter can return `1` without changing anything when TLS is enabled. A setter result does not confirm server acceptance of a request.
 
 ## Examples
 

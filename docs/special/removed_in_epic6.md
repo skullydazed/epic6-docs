@@ -134,6 +134,7 @@ DCC commands, DCC transports/events/settings, external message encryption, CPU s
 | [epic-crypt-gpg](../disambiguation/scripts_epic-crypt-gpg.md) | Removed helper for the former [crypt](../disambiguation/crypt.md) external-encryption interface. |
 | [epic-crypt-gpg-aa](../disambiguation/scripts_epic-crypt-gpg-aa.md) | Removed ASCII-armored helper for the former [crypt](../disambiguation/crypt.md) external-encryption interface. |
 | [help](../disambiguation/scripts_help.md) | Retired in-client help browser; its connection dependency is unavailable in EPIC6. |
+| [highlight](../disambiguation/scripts_highlight.md) | Removed local display highlighting script. |
 | [man](../disambiguation/scripts_man.md) | Front end to the retired help command; does not provide a working EPIC6 browser. |
 | [revdcc](../disambiguation/scripts_revdcc.md) | Historical reverse-DCC helper; requires removed DCC facilities. |
 | [setmail](../disambiguation/scripts_setmail.md) | Historical mail-format helper; does not configure the current Boolean mailbox checker. |

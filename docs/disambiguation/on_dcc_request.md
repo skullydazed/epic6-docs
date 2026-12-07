@@ -28,7 +28,7 @@ These describe the historical interface, not arguments supplied by EPIC6. No cur
 
 ## Compatibility
 
-Attempting to register `/on dcc_request ...` is rejected with `No such ON function: DCC_REQUEST`. Retained references in scripts such as `autoget` and `builtins` do not restore the hook, automatic acceptance, or DCC transfer machinery.
+Attempting to register `/on dcc_request ...` is rejected with `No such ON function: DCC_REQUEST`. References in the removed `autoget` script and the retained `builtins` script do not restore the hook, automatic acceptance, or DCC transfer machinery.
 
 An incoming CTCP payload whose command is DCC can still reach the generic [on ctcp_request](../on/ctcp_request.md) hook, subject to its parser limits. That event exposes the CTCP command and argument text; it does not parse these former DCC fields or establish a direct connection. A script implementing DCC negotiation would have to supply that functionality itself.
 
@@ -38,4 +38,4 @@ An incoming CTCP payload whose command is DCC can still reach the generic [on ct
 - `source/hook.c`: the hook table omits `dcc_request`; `find_hook` rejects unknown named events.
 - `include/hook.h`: current event identifiers contain no DCC request event.
 - `source/ctcp.c`: `init_ctcp` registers no DCC handler; `do_ctcp` retains generic request handling.
-- [`script/autoget`](scripts_autoget.md) and [`script/builtins`](../scripts/builtins.md): retain hook references that depend on removed DCC functionality.
+- Historical [`script/autoget`](scripts_autoget.md) and [`script/builtins`](../scripts/builtins.md): hook references that depend on removed DCC functionality.

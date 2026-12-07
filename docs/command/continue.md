@@ -14,7 +14,7 @@ Supported loops include [`do`](do.md) with `while`, [`while`](while.md), [`until
 
 For `while` and `until`, the condition is tested again. Numeric-range and list forms of `for` advance normally. In parenthesized `for`, the iteration statement still runs before the next condition test. `foreach`, `fe`, and `fec` advance to their next items; mapping variants collect the current variables before handling the continue.
 
-There is one important difference from reaching the end normally: in the current `do { ... } while (...)` implementation, `continue` immediately restarts the body and skips that iteration's trailing condition test. A continue reached on every iteration can therefore prevent the condition from ending that loop.
+In `do { ... } while (...)`, `continue` proceeds to the trailing condition test before starting another iteration.
 
 There are no options or required arguments, and supplied arguments are ignored. The command produces no output on success, is available in every build, and requires no IRC connection.
 

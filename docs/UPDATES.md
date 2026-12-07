@@ -1,5 +1,17 @@
 # EPIC6-0.0.1
 
+## News 11/26/2026 [3118–3125] -- Invalid argument ranges and other fixes
+
+An invalid argument-range expando no longer stops expansion of the rest of the text. For example, `/eval echo a $-x b c` now outputs `a b c`. See [expando substitution](special/expando_substitution.md).
+
+The bundled `highlight`, `autoget`, and `revdcc` scripts have been removed. See [removed scripts](special/removed_in_epic6.md). In a [`do ... while` loop](command/do.md), `continue` now evaluates the trailing condition before the next iteration. Other fixes include Unicode display alignment, JSON handling, and input cursor positioning; see the [EPIC news archive](special/epic_news.md).
+
+## News 11/21/2026 [3112–3117] -- Removing a cached server token
+
+Use `$serverctl(set <refnum> 005 -<token>)` to remove a cached ISUPPORT token. Setting the token without the leading minus and without a value now retains it as a valueless token instead of removing it. See [`$serverctl()`](function/serverctl.md).
+
+These revisions also fix [`$joinstr()`](function/joinstr.md), JSON boolean handling, window timers, and logfile handling. Revision 3115 is represented by upstream commit `4d350d0d`, whose log message has no numbered revision.
+
 ## News 11/14/2026 [3111] -- Verify SCRAM server proof and bound `$hex()` widths
 
 The bundled `/load sasl` script now rejects SCRAM-SHA-512 authentication unless the server proves it knows the password; `/xdebug scram` also redacts the plain-text password in its `begin` diagnostic. `$hex()` accepts widths from 1 through 100; other widths return an empty string. `/userhost -count` values below 1 now default to 5. If EPIC still tracks a channel but has no window for it when a kick arrives, EPIC reports the problem and removes the channel instead of panicking. Log mangling now applies `no_control_log` to a nonempty per-log mask; with an empty per-log mask, a nonempty `mangle_logfiles` selection takes precedence, and `no_control_log` applies only when no global rules are selected. See [`$scrambox()`](function/scrambox.md), [`$hex()`](function/hex.md), [`userhost`](command/userhost.md), [`on kick`](on/kick.md), [`no_control_log`](set/no_control_log.md), and [`mangle_logfiles`](set/mangle_logfiles.md).

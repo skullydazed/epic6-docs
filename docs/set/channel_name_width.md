@@ -10,7 +10,7 @@ Default: `0`. With no number, [set](../command/set.md) displays the current valu
 
 ## Description
 
-Sets a limit on the channel-name text used by the standard status-bar channel field. A positive value truncates longer names to that many bytes; zero leaves the name unlimited by this setting. The status format around the channel field can add other text, so the setting is not a limit on the entire status bar.
+Sets a limit on the channel-name text used by the standard status-bar channel field. A positive value truncates longer names to that many display columns; zero leaves the name unlimited by this setting. The status format around the channel field can add other text, so the setting is not a limit on the entire status bar.
 
 The setting also affects built-in channel columns in several displays:
 
@@ -18,10 +18,10 @@ The setting also affects built-in channel columns in several displays:
 | --- | --- | --- |
 | Status channel field | Truncates the channel text; does not pad it. | No limit from this setting. |
 | [List](../command/list.md) and standard [who](../command/who.md) rows | Left-aligns and truncates the channel column to the requested width. | Uses the full channel name followed by a tab. |
-| [Window list](../window/list.md) and related window listings | Sets the padded, truncated channel column width. | Uses a 12-byte channel column. |
+| [Window list](../window/list.md) and related window listings | Sets the padded, truncated channel column width. | Uses a 12-column channel field. |
 | [Names](../command/names.md) output | Has the special behavior described below. | Uses the full channel name followed by a tab. |
 
-These are byte-oriented string operations, not Unicode display-column measurements. A limit can split a UTF-8 character or produce alignment that differs from terminal character widths. It does not shorten channel names stored internally or sent to the server, nor change names passed to event hooks.
+These displays measure terminal display columns rather than UTF-8 bytes, so multi-column characters are truncated and aligned by their displayed width. The setting does not shorten channel names stored internally or sent to the server, nor change names passed to event hooks.
 
 Changing the setting requests status updates. Already printed lines are not reformatted; subsequent built-in output uses the setting. Script-provided formatting can use its own widths.
 
@@ -37,7 +37,7 @@ In that path, a long public channel name is shortened and marked with a trailing
 /set channel_name_width 16
 ```
 
-Limit the ordinary status channel text and request a 16-byte channel column where supported. Restore the default behavior with:
+Limit the ordinary status channel text and request a 16-column channel field where supported. Restore the default behavior with:
 
 ```text
 /set channel_name_width 0
