@@ -20,7 +20,7 @@ Returns a decimal integer count. No matches, empty search text, or an explicitly
 
 ## Restrictions
 
-Counts involving multibyte UTF-8 are unreliable in the current implementation. The search helper and counting loop mix byte lengths with code-point positions, which can miss matches or count a match more than once. Use ASCII input when an accurate count is required. The function does not modify variables supplying the input.
+The search result is now returned as a byte offset, matching the pointer arithmetic used by overlap scanning. Case comparison still uses EPIC's Unicode behavior rather than locale collation or normalization. The function does not modify variables supplying the input.
 
 ## Examples
 

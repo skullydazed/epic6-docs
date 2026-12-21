@@ -18,9 +18,7 @@ A leading caret in `chars` inverts the set: `^abc` matches characters other than
 
 The first word is interpreted as a count only when its `strtol()` conversion produces a nonzero value. Conversion accepts a numeric prefix and uses base detection, including hexadecimal and leading-zero octal notation. If the conversion is zero, that first word becomes `chars` and the count defaults to 1. Thus an explicit zero is not a supported zero-count operation: `$after(0 ! a0b)` searches for `0` in `! a0b` and returns `b`. Use a nonzero count and avoid an all-numeric delimiter set that could be mistaken for one.
 
-Backward searches currently begin before the final byte of `text`, so a delimiter at the very end is skipped. For example, `$after(-1 / a/b/)` returns `b/`, rather than the empty suffix after the last slash.
-
-The search compares UTF-8 code points, but the returned suffix starts one byte after the match's first byte. A multibyte delimiter can therefore leave trailing bytes of that character in the result, producing invalid UTF-8. Use ASCII delimiters for reliable suffix extraction; the surrounding text can still contain UTF-8.
+Backward searches include a delimiter at the end of `text`. For example, `$after(-1 / a/b/)` returns the empty suffix after the last slash. The returned suffix starts after the entire matched UTF-8 code point, including when the delimiter is multibyte.
 
 ## Defined behaviors
 

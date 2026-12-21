@@ -22,7 +22,7 @@ Use this function to list files or find names with similar spellings. It does no
 
 A space-separated list of matching pathnames. Paths containing a space or double quote are surrounded with double quotes. The result is empty when no matches are accumulated or input is missing.
 
-Error handling depends on the platform: negative system glob error codes are returned as integer strings, except a negative no-match code returns empty. Either case ends the entire call and discards earlier patterns' results. On platforms with positive glob error codes, this wrapper does not recognize those codes as errors; do not rely on its result to distinguish an error from no matches.
+Glob errors and patterns with no matches do not discard matches already collected from other patterns. The function skips the failing pattern and continues. Consequently, the result does not distinguish an unmatched pattern from a system glob error.
 
 ## Examples
 

@@ -4,6 +4,14 @@ This page covers EPIC6 development news and historical EPIC4/EPIC5 announcements
 
 ## EPIC6
 
+### 2026-11-27: Static-analysis fixes and removed scripts (3112-3125)
+
+EPIC6 completed fourteen numbered revisions and two additional follow-up commits containing static-analysis fixes and corrections to earlier fixes. The user-visible changes include safer UTF-8 handling in [after](../function/after.md), [prefix](../function/prefix.md), and `$@`; corrected [joinstr](../function/joinstr.md) output; improved [JSON expansion](../function/json_explode.md); and fixes in window, logfile, network, timer, and Python handling.
+
+Invalid `$-` [expandos](expando_substitution.md) no longer stop expansion, and [`$serverctl()`](../function/serverctl.md) now uses `-TOKEN` to remove a cached 005 value. The obsolete `autoget`, `highlight`, and `revdcc` scripts were removed from the distribution; see [removed scripts](removed_in_epic6.md#scripts).
+
+Upstream also clarified three intentional limitations: orderly shutdowns report status 0, a small lastlog limit can replace visible history with blank rows, and EPIC6 does not support non-RFC1459 nicknames. See [UPDATES](../UPDATES.md) for the complete revision range.
+
 ### 2026-11-14: Intentional behaviors and limitations (3110)
 
 Upstream recorded existing behaviors that are intentional rather than defects: permissive certificate defaults, the local helper connection race in `window create`, signal handlers that can act while the client is jammed, file permissions and build hardening that depend on the user or package maintainer, risks from extreme inputs, and acceptance of numerics that are not exactly three digits. See [UPDATES](../UPDATES.md) for user guidance and references.

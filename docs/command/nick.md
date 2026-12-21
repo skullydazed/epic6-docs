@@ -10,7 +10,7 @@ Change or display your nickname on the current server.
 
 ## Description
 
-`nick` requests a nickname change. If the server rejects the request, for example because someone else already uses that nickname, your established nickname normally remains unchanged. The server decides which nicknames are valid, their maximum length, and whether you may change names at that time. EPIC does not enforce a fixed nickname length or validate the nickname's character syntax here.
+`nick` requests a nickname change. If the server rejects the request, for example because someone else already uses that nickname, your established nickname normally remains unchanged. The server decides which nicknames are valid, their maximum length, and whether you may change names at that time. EPIC does not enforce a fixed nickname length or validate the nickname's character syntax here. EPIC6 does not support non-RFC1459 nicknames, including UTF-8 nicknames.
 
 With no argument, the command displays your current nickname and the server reference number. It also displays a pending nickname change, if any. Before registration, the current name can appear as `<not registered yet>`. Only the first whitespace-delimited argument is used; additional words are ignored. There are no options.
 

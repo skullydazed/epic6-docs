@@ -129,13 +129,14 @@ DCC commands, DCC transports/events/settings, external message encryption, CPU s
 
 | Reference | Description |
 | --- | --- |
-| [autoget](../disambiguation/scripts_autoget.md) | Historical automatic [dcc get](../disambiguation/ctcp_get.md) rules; requires removed DCC facilities. |
+| [autoget](../disambiguation/scripts_autoget.md) | Removed automatic [dcc get](../disambiguation/ctcp_get.md) script; requires removed DCC facilities. |
 | [dcc_ports](../disambiguation/scripts_dcc_ports.md) | Historical port-range helper for removed [DCC](../disambiguation/dcc.md) connections. |
 | [epic-crypt-gpg](../disambiguation/scripts_epic-crypt-gpg.md) | Removed helper for the former [crypt](../disambiguation/crypt.md) external-encryption interface. |
 | [epic-crypt-gpg-aa](../disambiguation/scripts_epic-crypt-gpg-aa.md) | Removed ASCII-armored helper for the former [crypt](../disambiguation/crypt.md) external-encryption interface. |
 | [help](../disambiguation/scripts_help.md) | Retired in-client help browser; its connection dependency is unavailable in EPIC6. |
+| [highlight](../disambiguation/scripts_highlight.md) | Removed display-highlighting script that reproduced the former highlighted-ignore style. |
 | [man](../disambiguation/scripts_man.md) | Front end to the retired help command; does not provide a working EPIC6 browser. |
-| [revdcc](../disambiguation/scripts_revdcc.md) | Historical reverse-DCC helper; requires removed DCC facilities. |
+| [revdcc](../disambiguation/scripts_revdcc.md) | Removed reverse-DCC helper; requires removed DCC facilities. |
 | [setmail](../disambiguation/scripts_setmail.md) | Historical mail-format helper; does not configure the current Boolean mailbox checker. |
 
 
