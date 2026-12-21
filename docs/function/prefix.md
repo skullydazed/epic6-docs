@@ -30,7 +30,7 @@ The common initial substring, using the first word's capitalization. There are n
 
 ## Restrictions
 
-The mismatch path compares a count of Unicode code points but copies that count as bytes. Consequently a shared multibyte prefix may be shortened incorrectly or returned as invalid UTF-8. For example, `éa` and `éb` compare equal for their first code point, but the returned prefix contains only the first byte of `é`. Do not rely on this implementation for correct Unicode completion. ASCII inputs avoid this byte/code-point mismatch.
+The mismatch path converts the compared Unicode code-point count back to a byte offset before returning the prefix. The returned prefix therefore preserves a shared multibyte character, for example `éa` and `éb` return `é`.
 
 ## Examples
 

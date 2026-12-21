@@ -59,6 +59,6 @@ These functions were written by Xavier and first appeared in EPIC5-0.3.2. The re
 
 - `script/snip`: trimming loop, argument list, wrappers, and examples.
 - `source/alias.c`: quoted-word alias argument parsing.
-- `source/expr.c`: `@` expands to byte length.
+- `source/expr.c`: `@` expands to Unicode code-point count.
 - `source/expr2.c`: ordinary string equality uses case-insensitive comparison.
 - `source/functions.c`: `left`, `right`, `rest`, and `chop` implement the selected-end operations.

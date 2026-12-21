@@ -1,5 +1,21 @@
 # EPIC6-0.0.1
 
+## News 11/27/2026 [3112-3125] -- Finish the static-analysis bug fixes
+
+Revisions 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3119, 3120, 3121, 3122, 3123, 3124, and 3125 fix several hundred defects reported during static analysis and follow-up review. The range also includes the follow-up commits `7b4346f8` and `f95696d3`, which did not increment the commit ID.
+
+The user-visible fixes include correct UTF-8 handling in [`$after()`](function/after.md), [`$prefix()`](function/prefix.md), and `$@`; continued processing after an invalid `$-` expando; multiple results from [`$joinstr()`](function/joinstr.md); and improved [`json_explode()`](function/json_explode.md) handling of `true`, numbers, and member names. Several file, logging, window, network, Python, and timer errors were also corrected. Cached `$serverctl()` 005 values can now be removed with a leading minus, and recognized `ssl`/`tls` Boolean values are accepted. Upstream intentionally retains normal exit status 0 for an orderly shutdown, destructive trimming when a lastlog limit is smaller than the visible window, and no support for non-RFC1459 nicknames.
+
+The obsolete bundled [`autoget`](disambiguation/scripts_autoget.md), [`highlight`](disambiguation/scripts_highlight.md), and [`revdcc`](disambiguation/scripts_revdcc.md) scripts were removed. They are documented as historical interfaces only.
+
+## News 11/26/2026 [3122-3125] -- Invalid `$-` expandos do not stop expansion
+
+An invalid range such as `$-x` is ignored without discarding the rest of the string. For example, `/eval echo a $-x b c` now produces `a b c`; previously it produced only `a`. See [expando substitutions](special/expando_substitution.md).
+
+## News 11/21/2026 [3112-3115] -- Change how `$serverctl()` removes an 005 token
+
+Use a leading minus to remove a cached ISUPPORT token, for example `$serverctl(set 2 005 -CHANTYPES)`. A token without the minus now sets or replaces its value; an omitted value records a valid token with no value instead of deleting it. See [`$serverctl()`](function/serverctl.md).
+
 ## News 11/14/2026 [3111] -- Verify SCRAM server proof and bound `$hex()` widths
 
 The bundled `/load sasl` script now rejects SCRAM-SHA-512 authentication unless the server proves it knows the password; `/xdebug scram` also redacts the plain-text password in its `begin` diagnostic. `$hex()` accepts widths from 1 through 100; other widths return an empty string. `/userhost -count` values below 1 now default to 5. If EPIC still tracks a channel but has no window for it when a kick arrives, EPIC reports the problem and removes the channel instead of panicking. Log mangling now applies `no_control_log` to a nonempty per-log mask; with an empty per-log mask, a nonempty `mangle_logfiles` selection takes precedence, and `no_control_log` applies only when no global rules are selected. See [`$scrambox()`](function/scrambox.md), [`$hex()`](function/hex.md), [`userhost`](command/userhost.md), [`on kick`](on/kick.md), [`no_control_log`](set/no_control_log.md), and [`mangle_logfiles`](set/mangle_logfiles.md).

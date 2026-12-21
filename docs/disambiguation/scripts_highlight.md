@@ -1,6 +1,10 @@
 # highlight
 
-## Synopsis
+## Status in EPIC6
+
+The `highlight` script was removed in revision 3120. Its commands are not available in a current EPIC6 installation; this page records the former script for users updating old configuration.
+
+## Former interface
 
 ```text
 /load highlight
@@ -11,19 +15,19 @@
 
 ## Description
 
-This script supplies local display highlighting using replacement event handlers. It was written to reproduce the former highlighted-ignore display style, but does not require or restore EPIC6's removed ignore subsystem. It highlights selected nicknames, userhosts, or destinations; it does not search arbitrary message bodies for keywords.
+The script supplied local display highlighting using replacement event handlers. It was written to reproduce the former highlighted-ignore display style, but did not require or restore EPIC6's removed ignore subsystem. It highlighted selected nicknames, userhosts, or destinations; it did not search arbitrary message bodies for keywords.
 
-`highlight` without arguments displays `Highlight List:` and the stored patterns. With an argument it appends the first word to `highlights.list`; extra words are ignored and duplicates are not removed. Loading the script initializes the list to empty, so reloading loses existing patterns. The list is in memory, not automatically saved.
+`highlight` without arguments displayed `Highlight List:` and the stored patterns. With an argument it appended the first word to `highlights.list`; extra words were ignored and duplicates were not removed. Loading the script initialized the list to empty, so reloading lost existing patterns. The list was in memory, not automatically saved.
 
 Patterns use case-insensitive EPIC wildcard matching, covering the whole field. For example, `Alice*` matches nicknames beginning with Alice and `*@example.test` matches userhost strings ending in that host. Nickname and `user@host` are tested separately, not as a combined `nick!user@host` mask. Channels and other destinations are tested only where the event handler supplies one.
 
-For each pattern in list order, the helper checks nickname, then userhost, then destination. It returns after the first match, so it chooses one field to highlight rather than independently marking every matching field. The marker is the ordinary script variable `highlights.hl`, initialized to the bold control character. It is placed both before and after the selected field; existing formatting can affect the result.
+For each pattern in list order, the helper checked nickname, then userhost, then destination. It returned after the first match, so it chose one field to highlight rather than independently marking every matching field. The marker was the ordinary script variable `highlights.hl`, initialized to the bold control character. It was placed both before and after the selected field; existing formatting could affect the result.
 
 ## Removing patterns
 
-`nohighlight` is intended to remove an exact stored pattern, not every pattern matching a wildcard. However, the current alias calls `remw` with the literal text `highlights.list` instead of the list's value. It therefore normally replaces the list with the single literal word `highlights.list` rather than removing the requested pattern. Do not rely on it for selective removal.
+`nohighlight` was intended to remove an exact stored pattern, not every pattern matching a wildcard. However, the alias called `remw` with the literal text `highlights.list` instead of the list's value. It therefore normally replaced the list with the single literal word `highlights.list` rather than removing the requested pattern.
 
-To clear the list deliberately without reloading the script, remove its ordinary assignment:
+Historically, the list could be cleared without reloading the script by removing its ordinary assignment:
 
 ```text
 /assign -highlights.list
@@ -59,15 +63,15 @@ Other scripts can replace or compete with these handlers under ordinary [on](../
 /highlight
 ```
 
-This installs the replacement displays, adds a nickname pattern and a separate userhost pattern, and lists them. Account for the removal and event-formatting bugs above before depending on the script in a customized configuration.
+On an older EPIC release, this installed the replacement displays, added a nickname pattern and a separate userhost pattern, and listed them. Current EPIC6 no longer includes the script.
 
 ## History
 
-This script first appeared in EPIC5-0.0.8.
+This script first appeared in EPIC5-0.0.8 and was removed in EPIC6 revision 3120.
 
 ## Source references
 
-- `script/highlight`: list commands, marker, match priority, event-specific fields, and retained bugs.
+- Historical `script/highlight` before revision 3120: list commands, marker, match priority, event-specific fields, and bugs.
 - `source/hook.c`: supported event names, prefix lookup, suppression, and hook dispatch.
 - `source/functions.c` and `source/reg.c`: `remw`, event userhost lookup, and wildcard matching.
 - `source/parse.c`: incoming event fields and ordinary message classification.

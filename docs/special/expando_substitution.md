@@ -21,7 +21,7 @@ Parentheses and braces without a preceding `$` protect their contents from the c
 | `$n-m`, `$n-`, `$-m` | An inclusive argument range, from argument `n` onward, or through argument `m`. |
 | `$~` | The last argument. |
 | `$#value` | The word count of the following expando's value; `$#` alone counts the current arguments. |
-| `$@value` | The byte length of the following expando's value; `$@` alone measures the current argument string. |
+| `$@value` | The Unicode code-point count of the following expando's value; `$@` alone measures the current argument string. |
 | `$(text)` | Expand `text`, then interpret the result as an expando name and retrieve its value. |
 | `${expression}` | Evaluate an expression and substitute its result. |
 | `$$` | A literal dollar sign. |
@@ -30,7 +30,7 @@ Parentheses and braces without a preceding `$` protect their contents from the c
 
 Here `value` is written without another dollar sign: for example, `$#names` counts words in `$names`. Argument extraction and word counting depend on the applicable word-extraction settings, including `xdebug extractw`; do not assume that quoted text is always treated as one argument. Missing arguments and undefined values normally expand to an empty string. A lone dollar sign at the end of the string expands away.
 
-`$@value` counts UTF-8 bytes, whereas `$strlen(value)` counts Unicode code points. Neither is a general measure of terminal display width.
+`$@value` counts Unicode code points like [$strlen(value)](../function/strlen.md). Neither is a general measure of terminal display width. Invalid `$-` ranges are ignored without aborting the rest of the expansion: `/eval echo a $-x b c` produces `a b c`.
 
 ## Variable lookup
 

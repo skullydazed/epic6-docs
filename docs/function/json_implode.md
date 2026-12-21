@@ -15,7 +15,7 @@ Substructures become JSON objects, and leaf values become JSON strings. A compon
 
 Member discovery walks global assign structures only. However, leaf values are fetched with normal variable lookup, so a same-named local variable can shadow a discovered global leaf value. Local-only structures are not enumerated. Members follow the global symbol ordering, and their names use the stored variable spelling, generally uppercase. The root name itself is not included as an outer JSON key.
 
-The JSON keyword form is selected only when input starts with `{`. `root` supplies the variable name. `compact: true` produces compact output; `false` produces formatted output. Unlike the normal form's compact default, omitting `compact` in the keyword form sets it to false. Malformed keyword JSON prints a parsing diagnostic and returns empty when no root is obtained. These diagnostics do not update [json_error](json_error.md).
+The JSON keyword form is selected only when input starts with `{`. `root` supplies the variable name. `compact: true` produces compact output; `false` produces formatted output. Unlike the normal form's compact default, omitting `compact` in the keyword form sets it to false. Malformed keyword JSON prints a parsing diagnostic and returns empty when no root is obtained. These diagnostics do not update [json_error](json_error.md). Invalid UTF-8 in a leaf string fails generation and records a `$<variable> is not valid UTF-8` error available through that function.
 
 The generator escapes quotation marks, backslashes, and control characters in string values and member names. The function does not change the source structure. Ordinary leaf lookup can still perform normal lookup behavior, including lazy-loading a stub.
 
@@ -25,7 +25,7 @@ Use this to serialize string-valued script state. Exploding the output with [jso
 
 ## Returns
 
-The generated JSON object string, or the empty string when the root has no global assign descendants or generation fails. `json_error()` does not describe this function's failures.
+The generated JSON object string, or the empty string when the root has no global assign descendants or generation fails. `json_error()` describes an invalid UTF-8 generation error but not other failures.
 
 ## Examples
 

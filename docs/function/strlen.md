@@ -12,7 +12,7 @@ The count is not a byte length, screen width, or count of displayed graphemes: a
 
 ## Practical
 
-Use this function to measure literal text, function results, or automatic expandos. For ASCII text, its count agrees with `$@var`; for multibyte UTF-8 text, `$@var` counts bytes and can differ from `strlen`.
+Use this function to measure literal text, function results, or automatic expandos. `$@var` uses the same code-point counting behavior, so the two agree for the same text even when it contains multibyte UTF-8.
 
 ## Returns
 
@@ -32,4 +32,4 @@ $strlen()                Returns 0.
 
 ## Source
 
-Handler: `source/functions.c`. Counting: `quick_code_point_count`. The `$@` byte count is implemented in `source/expr.c`.
+Handler: `source/functions.c`. Counting: `quick_code_point_count`. The `$@` count in `source/expr.c` uses the same helper.

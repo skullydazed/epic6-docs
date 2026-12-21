@@ -9,7 +9,7 @@ In addition to variables created with [assign](../command/assign.md), local vari
 | `$variable` | Visible local variable, then global variable, built-in expando or setting, then environment; unresolved names produce an empty string. |
 | `$[num]variable` | Pad or truncate to the requested width; negative widths right-align. Padding uses `pad_char`. |
 | `$#variable` | Word count of the value; `$#` alone counts the current arguments. |
-| `$@variable` | Byte length of the value; `$@` alone measures the current argument string. |
+| `$@variable` | Unicode code-point count of the value; `$@` alone measures the current argument string. |
 | `$(text)` | Expand the text, then use the result as an expando name. Nesting is supported. |
 | `${expression}` | Substitute the expression's result, with an explicit boundary before surrounding text. |
 | `$function(arguments)` | Substitute a built-in or script function's result. |
@@ -17,7 +17,7 @@ In addition to variables created with [assign](../command/assign.md), local vari
 | `$'prompt'` | Prompt and wait for a key response. |
 | `$$` | A literal dollar sign. |
 
-`$@` counts UTF-8 bytes, not Unicode characters or terminal columns. EPIC names, including single-letter expandos, are case-insensitive. Environment lookup retains the requested spelling and can be case-sensitive. User variables can shadow built-in expandos; using descriptive names avoids accidental collisions. See [expando substitution](expando_substitution.md) for timing, scope qualifiers, quoting, and width details.
+`$@` counts Unicode code points, not bytes or terminal columns. For malformed UTF-8, the implementation counts leading bytes and ordinary ASCII bytes without fully validating the text. EPIC names, including single-letter expandos, are case-insensitive. Environment lookup retains the requested spelling and can be case-sensitive. User variables can shadow built-in expandos; using descriptive names avoids accidental collisions. See [expando substitution](expando_substitution.md) for timing, scope qualifiers, quoting, and width details.
 
 ## Alias arguments
 
